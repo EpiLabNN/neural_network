@@ -1,0 +1,24 @@
+{
+  "num_outbreaks": 5000,
+  "seeds": [3346],
+  "beta_bounds": [0.08, 0.45],
+  "simulation": {
+    "population": 100000,
+    "initial_infected": 10,
+    "initial_recovered": 0,
+    "gamma": 0.1,
+    "days": 21,
+    "reporting_probability": 0.7
+  },
+  "training": {
+    "epochs": 300,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "patience": 30
+  },
+  "evaluation": {
+    "sensitivity_reporting_probability": 0.5,
+    "low_case_threshold": 20
+  },
+  "output_dir": "artifacts"
+}

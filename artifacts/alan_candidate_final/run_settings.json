@@ -1,0 +1,52 @@
+{
+  "settings": {
+    "num_outbreaks": 5000,
+    "seeds": [
+      4346,
+      4347,
+      4348
+    ],
+    "beta_bounds": [
+      0.08,
+      0.45
+    ],
+    "simulation": {
+      "population": 100000,
+      "initial_infected": 10,
+      "initial_recovered": 0,
+      "gamma": 0.1,
+      "days": 21,
+      "reporting_probability": 0.7
+    },
+    "training": {
+      "epochs": 300,
+      "batch_size": 32,
+      "learning_rate": 0.002,
+      "patience": 30
+    },
+    "evaluation": {
+      "sensitivity_reporting_probability": 0.5,
+      "low_case_threshold": 20
+    },
+    "output_dir": "artifacts/alan_candidate_final"
+  },
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "evaluation_protocol": {
+    "split_fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "feature_scaling": "log1p then standardize using training data only",
+    "sensitivity": "Thin the same held-out reports; keep both estimators calibrated to training reporting probability",
+    "timing": "One warmed batch prediction, divided by number of test outbreaks; excludes training, imports and file I/O",
+    "mae_units": "beta per day",
+    "low_cases": "Total observed cases at most 20",
+    "across_seed_std": "Population standard deviation; zero for a single seed"
+  }
+}

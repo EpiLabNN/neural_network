@@ -12,6 +12,9 @@ reproducible final model. Everyone can contribute.
 | --- | --- |
 | `model.py` | NumPy network, preprocessing, backpropagation, Adam, and persistence |
 | `run_experiment.py` | Versioned end-to-end runner that connects all sibling components |
+| `configs/` | Starter and validation-selected experiment settings |
+| `artifacts/alan_candidate_final/` | Frozen three-seed confirmation evidence and trained models |
+| `requirements.txt` | Shared Python runtime dependencies |
 | `__init__.py` | Exposes `BetaEstimator` for other components |
 | `BetaEstimator(input_size=21, hidden_size=32, seed=3346)` | Creates the proposed model |
 | `fit(X_train, y_train, X_validation, y_validation, ...)` | Trains and restores the best validation-MSE weights |
@@ -57,6 +60,8 @@ Kaining's [baseline](../baseline/README.md), shared
 metrics, settings, and figures under the chosen output directory. Preserve input
 shapes and per-day output units, or coordinate any interface change with dependents.
 The workspace-root `run_experiment.py` remains a compatibility entry point.
+If the workspace-level `configs/` directory is unavailable, the runner falls
+back to the versioned settings in this repository.
 
 ## Run and check
 
@@ -65,6 +70,7 @@ Follow the [main README](../README.md) to install dependencies first.
 
 ```powershell
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
+.\venv\Scripts\python.exe -m pip install -r neural_network/requirements.txt
 .\venv\Scripts\python.exe run_experiment.py --num-outbreaks 200 --epochs 20 --output-dir artifacts/network_review
 .\venv\Scripts\python.exe -m neural_network.run_experiment --num-outbreaks 200 --epochs 20 --output-dir artifacts/network_review
 ```

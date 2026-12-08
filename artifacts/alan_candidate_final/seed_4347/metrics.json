@@ -1,0 +1,90 @@
+{
+  "seed": 4347,
+  "epochs_run": 72,
+  "conditions": {
+    "standard": {
+      "neural_network": {
+        "mae": 0.0143473497192386,
+        "rmse": 0.01901230583534716,
+        "inference_ms_per_outbreak": 0.0005819999690478047,
+        "n_outbreaks": 750,
+        "timing_method": "warmed_batch_mean",
+        "by_outbreak_size": {
+          "low_case_threshold": 20.0,
+          "low_cases": {
+            "n_outbreaks": 80,
+            "mae": 0.017618234189706795
+          },
+          "other_cases": {
+            "n_outbreaks": 670,
+            "mae": 0.013956796349630457
+          }
+        }
+      },
+      "baseline": {
+        "mae": 0.017784371884112943,
+        "rmse": 0.02322359768201515,
+        "inference_ms_per_outbreak": 0.5875369333274042,
+        "n_outbreaks": 750,
+        "timing_method": "warmed_batch_mean",
+        "by_outbreak_size": {
+          "low_case_threshold": 20.0,
+          "low_cases": {
+            "n_outbreaks": 80,
+            "mae": 0.019301024423891176
+          },
+          "other_cases": {
+            "n_outbreaks": 670,
+            "mae": 0.017603279043542412
+          }
+        }
+      },
+      "actual_reporting_probability": 0.7,
+      "estimator_reporting_assumption": 0.7,
+      "mae_improvement_percent": 19.32608127670052,
+      "tentative_10_percent_goal_met": true
+    },
+    "reduced_reporting": {
+      "neural_network": {
+        "mae": 0.0157574413610865,
+        "rmse": 0.021149625645664936,
+        "inference_ms_per_outbreak": 0.0011838666396215558,
+        "n_outbreaks": 750,
+        "timing_method": "warmed_batch_mean",
+        "by_outbreak_size": {
+          "low_case_threshold": 20.0,
+          "low_cases": {
+            "n_outbreaks": 120,
+            "mae": 0.018495830735295142
+          },
+          "other_cases": {
+            "n_outbreaks": 630,
+            "mae": 0.015235843385046762
+          }
+        }
+      },
+      "baseline": {
+        "mae": 0.02457955679947708,
+        "rmse": 0.031400078118607545,
+        "inference_ms_per_outbreak": 0.5291535999858752,
+        "n_outbreaks": 750,
+        "timing_method": "warmed_batch_mean",
+        "by_outbreak_size": {
+          "low_case_threshold": 20.0,
+          "low_cases": {
+            "n_outbreaks": 120,
+            "mae": 0.025501804262614107
+          },
+          "other_cases": {
+            "n_outbreaks": 630,
+            "mae": 0.024403890616022404
+          }
+        }
+      },
+      "actual_reporting_probability": 0.5,
+      "estimator_reporting_assumption": 0.7,
+      "mae_improvement_percent": 35.89208507851641,
+      "tentative_10_percent_goal_met": true
+    }
+  }
+}

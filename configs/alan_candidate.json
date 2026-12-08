@@ -1,0 +1,31 @@
+{
+  "num_outbreaks": 5000,
+  "seeds": [
+    4346,
+    4347,
+    4348
+  ],
+  "beta_bounds": [
+    0.08,
+    0.45
+  ],
+  "simulation": {
+    "population": 100000,
+    "initial_infected": 10,
+    "initial_recovered": 0,
+    "gamma": 0.1,
+    "days": 21,
+    "reporting_probability": 0.7
+  },
+  "training": {
+    "epochs": 300,
+    "batch_size": 32,
+    "learning_rate": 0.002,
+    "patience": 30
+  },
+  "evaluation": {
+    "sensitivity_reporting_probability": 0.5,
+    "low_case_threshold": 20
+  },
+  "output_dir": "artifacts/alan_candidate_final"
+}

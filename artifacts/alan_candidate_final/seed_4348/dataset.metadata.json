@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "seed": 4348,
+  "n_outbreaks": 5000,
+  "sir_config": {
+    "population": 100000,
+    "initial_infected": 10,
+    "initial_recovered": 0,
+    "gamma": 0.1,
+    "days": 21,
+    "reporting_probability": 0.7
+  },
+  "beta_range": [
+    0.08,
+    0.45
+  ],
+  "train_fraction": 0.7,
+  "validation_fraction": 0.15,
+  "split_sizes": {
+    "train": 3500,
+    "validation": 750,
+    "test": 750
+  },
+  "observation": "reported_new_infections"
+}

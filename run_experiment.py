@@ -11,7 +11,8 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
+PACKAGE_ROOT = Path(__file__).resolve().parent
+WORKSPACE_ROOT = PACKAGE_ROOT.parent
 if str(WORKSPACE_ROOT) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT))
 
@@ -25,6 +26,9 @@ from simulator.sir import SIRConfig
 
 
 ROOT = WORKSPACE_ROOT
+DEFAULT_CONFIG = ROOT / "configs" / "default.json"
+if not DEFAULT_CONFIG.exists():
+    DEFAULT_CONFIG = PACKAGE_ROOT / "configs" / "default.json"
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -171,7 +175,7 @@ def aggregate_results(runs: list[dict]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=ROOT / "configs" / "default.json")
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--num-outbreaks", type=int, help="Override dataset size (minimum 20)")
     parser.add_argument("--epochs", type=int, help="Override maximum training epochs")
     parser.add_argument("--seeds", type=int, nargs="+", help="Independent dataset/training seeds")
