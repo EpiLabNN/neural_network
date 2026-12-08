@@ -11,6 +11,7 @@ reproducible final model. Everyone can contribute.
 | File or interface | Purpose |
 | --- | --- |
 | `model.py` | NumPy network, preprocessing, backpropagation, Adam, and persistence |
+| `run_experiment.py` | Versioned end-to-end runner that connects all sibling components |
 | `__init__.py` | Exposes `BetaEstimator` for other components |
 | `BetaEstimator(input_size=21, hidden_size=32, seed=3346)` | Creates the proposed model |
 | `fit(X_train, y_train, X_validation, y_validation, ...)` | Trains and restores the best validation-MSE weights |
@@ -49,12 +50,13 @@ fixed split labels. Training and validation are passed separately to `fit`; its
 history has `train_mse` and `validation_mse` lists in squared beta units.
 `best_epoch` records the selected epoch, using one-based numbering.
 
-The root [run_experiment.py](../run_experiment.py) connects this model with
+The versioned [run_experiment.py](run_experiment.py) connects this model with
 Kaining's [baseline](../baseline/README.md), shared
 [evaluation](../evaluation/README.md), and Nicolas's
 [plots](../visualization/README.md). It saves `model.npz`, `history.json`, predictions,
 metrics, settings, and figures under the chosen output directory. Preserve input
 shapes and per-day output units, or coordinate any interface change with dependents.
+The workspace-root `run_experiment.py` remains a compatibility entry point.
 
 ## Run and check
 
@@ -64,6 +66,7 @@ Follow the [main README](../README.md) to install dependencies first.
 ```powershell
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
 .\venv\Scripts\python.exe run_experiment.py --num-outbreaks 200 --epochs 20 --output-dir artifacts/network_review
+.\venv\Scripts\python.exe -m neural_network.run_experiment --num-outbreaks 200 --epochs 20 --output-dir artifacts/network_review
 ```
 
 After settings are frozen, use the agreed seeds for the full run; for example:

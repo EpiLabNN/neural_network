@@ -21,7 +21,7 @@ import numpy as np
 
 from data.dataset import OutbreakDataset, generate_dataset
 from neural_network.model import BetaEstimator
-from run_experiment import load_settings, validate_settings, write_json
+from neural_network.run_experiment import load_settings, validate_settings, write_json
 
 
 ROOT = Path(__file__).resolve().parents[1]
