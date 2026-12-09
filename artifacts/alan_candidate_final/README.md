@@ -2,6 +2,8 @@
 
 This directory is the evidence bundle generated from `configs/alan_candidate.json`
 after validation-only tuning. It contains confirmation seeds 4346, 4347, and 4348.
+The selection record is preserved separately at
+`artifacts/alan_validation_tuning/results.json`.
 
 Each seed directory contains the generated dataset and metadata, trained `.npz`
 model, training history, held-out predictions and metrics, and figures for standard

@@ -2,9 +2,8 @@
 
 **Coordinator: Alan Lu.** This directory learns beta from 21 days of reported
 new infections. Alan also coordinates the root experiment runner and checks that
-all components work together. The starter network is implemented; the next work
-is to review training, select settings using validation data, and prepare a
-reproducible final model. Everyone can contribute.
+all components work together. The selected network, validation record, confirmation
+evidence, shared checks, and reproducibility inputs are now versioned together.
 
 ## Files and interface
 
@@ -13,7 +12,9 @@ reproducible final model. Everyone can contribute.
 | `model.py` | NumPy network, preprocessing, backpropagation, Adam, and persistence |
 | `run_experiment.py` | Versioned end-to-end runner that connects all sibling components |
 | `configs/` | Starter and validation-selected experiment settings |
+| `artifacts/alan_validation_tuning/results.json` | Validation-only candidate ranking and selection record |
 | `artifacts/alan_candidate_final/` | Frozen three-seed confirmation evidence and trained models |
+| `tests/test_pipeline.py` | Portable scientific and integration test suite |
 | `requirements.txt` | Shared Python runtime dependencies |
 | `__init__.py` | Exposes `BetaEstimator` for other components |
 | `BetaEstimator(input_size=21, hidden_size=32, seed=3346)` | Creates the proposed model |
@@ -70,6 +71,7 @@ Follow the [main README](../README.md) to install dependencies first.
 
 ```powershell
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
+.\venv\Scripts\python.exe -m unittest discover -s neural_network/tests -v
 .\venv\Scripts\python.exe -m pip install -r neural_network/requirements.txt
 .\venv\Scripts\python.exe run_experiment.py --num-outbreaks 200 --epochs 20 --output-dir artifacts/network_review
 .\venv\Scripts\python.exe -m neural_network.run_experiment --num-outbreaks 200 --epochs 20 --output-dir artifacts/network_review

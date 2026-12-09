@@ -72,7 +72,9 @@ Run from the EpiLab workspace root:
 | Per-seed models and predictions | `artifacts/alan_candidate_final/seed_<seed>/` |
 | Shared checks | `tests/test_pipeline.py` |
 
-The workspace root is not a Git repository. The configuration, runner, shared tests, and artifacts must be packaged explicitly alongside the component repositories.
+The workspace root is not a Git repository. The configuration, runner, shared
+tests, validation record, requirements, and frozen confirmation artifacts are now
+packaged in the `neural_network` repository on Alan's integration branch.
 
 ## Pending team decisions
 
